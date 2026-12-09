@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="SafeDrive: a car drives at night; when the driver's eyes close, the LCD switches to ALERT! DROWSY!">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070d16"/>
+      <stop offset="1" stop-color="#16324d"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff59d" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#fff59d" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff5a52"/>
+      <stop offset="1" stop-color="#b71c1c"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .star { fill: #fff; animation: twinkle 3s ease-in-out infinite; }
+    .s2 { animation-delay: .8s; } .s3 { animation-delay: 1.6s; } .s4 { animation-delay: 2.2s; }
+    @keyframes twinkle { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
+
+    .title { font: 800 72px "Segoe UI", Helvetica, Arial, sans-serif; fill: #fff; letter-spacing: 1px; }
+    .title tspan { fill: #4fc3f7; }
+    .sub { font: 500 22px "Segoe UI", Helvetica, Arial, sans-serif; fill: #8fb8d8; }
+
+    .dash { animation: road .5s linear infinite; }
+    @keyframes road { to { stroke-dashoffset: 90; } }
+    .post { animation: posts 2s linear infinite; }
+    @keyframes posts { from { transform: translateX(0); } to { transform: translateX(-1200px); } }
+
+    .car { animation: bounce .35s ease-in-out infinite alternate; }
+    @keyframes bounce { to { transform: translateY(-2px); } }
+    .wheel { transform-box: fill-box; transform-origin: center; animation: spin .45s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .beam { animation: glow 1.2s ease-in-out infinite alternate; }
+    @keyframes glow { from { opacity: .55; } to { opacity: 1; } }
+    .speed { animation: whoosh .7s linear infinite; }
+    .sp2 { animation-delay: .23s; } .sp3 { animation-delay: .46s; }
+    @keyframes whoosh { from { transform: translateX(0); opacity: .8; } to { transform: translateX(-90px); opacity: 0; } }
+
+    /* one 6s story: eyes blink, then close, then the LCD raises the alarm */
+    .eye { transform-box: fill-box; transform-origin: center; animation: eyes 6s infinite; }
+    @keyframes eyes {
+      0%, 14%, 18%, 44% { transform: scaleY(1); }
+      16% { transform: scaleY(.1); }
+      50%, 92% { transform: scaleY(.1); }
+      97%, 100% { transform: scaleY(1); }
+    }
+    .normal { animation: normal 6s infinite; }
+    @keyframes normal { 0%, 57% { opacity: 1; } 57.3%, 96% { opacity: 0; } 96.3%, 100% { opacity: 1; } }
+    .alert { opacity: 0; animation: alert 6s infinite; }
+    @keyframes alert { 0%, 57% { opacity: 0; } 57.3%, 96% { opacity: 1; } 96.3%, 100% { opacity: 0; } }
+    .flash { opacity: 0; animation: flash 6s infinite; }
+    @keyframes flash {
+      0%, 56%, 97%, 100% { opacity: 0; }
+      60%, 68%, 76%, 84%, 92% { opacity: .85; }
+      64%, 72%, 80%, 88% { opacity: .25; }
+    }
+    .lcdtext { font: 700 21px Consolas, "Courier New", monospace; fill: #fff; }
+    .tag { font: 600 15px "Segoe UI", Helvetica, Arial, sans-serif; fill: #8fb8d8; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+
+  <rect width="1200" height="360" fill="url(#sky)"/>
+
+  <!-- stars and moon -->
+  <circle class="star" cx="80" cy="40" r="1.6"/>
+  <circle class="star s2" cx="210" cy="85" r="1.2"/>
+  <circle class="star s3" cx="330" cy="30" r="1.8"/>
+  <circle class="star s4" cx="470" cy="70" r="1.2"/>
+  <circle class="star s2" cx="760" cy="35" r="1.5"/>
+  <circle class="star" cx="880" cy="95" r="1.2"/>
+  <circle class="star s3" cx="1010" cy="50" r="1.7"/>
+  <circle class="star s4" cx="1150" cy="110" r="1.3"/>
+  <circle cx="1100" cy="62" r="26" fill="#f4f1de" opacity=".9"/>
+  <circle cx="1112" cy="54" r="24" fill="#0b1520"/>
+
+  <text class="title" x="600" y="92" text-anchor="middle">Safe<tspan>Drive</tspan></text>
+  <text class="sub" x="600" y="128" text-anchor="middle">Drowsiness detection · Python + MediaPipe + ESP8266</text>
+
+  <!-- roadside posts -->
+  <g class="post">
+    <g fill="#2a3f55">
+      <rect x="120" y="236" width="6" height="36"/><rect x="420" y="236" width="6" height="36"/>
+      <rect x="720" y="236" width="6" height="36"/><rect x="1020" y="236" width="6" height="36"/>
+      <rect x="1320" y="236" width="6" height="36"/><rect x="1620" y="236" width="6" height="36"/>
+      <rect x="1920" y="236" width="6" height="36"/><rect x="2220" y="236" width="6" height="36"/>
+    </g>
+  </g>
+
+  <!-- road -->
+  <rect y="272" width="1200" height="88" fill="#1b232d"/>
+  <rect y="272" width="1200" height="4" fill="#3a4b5e"/>
+  <line class="dash" x1="0" y1="318" x2="1290" y2="318" stroke="#f5c542" stroke-width="6" stroke-dasharray="50 40"/>
+
+  <!-- car -->
+  <g transform="translate(150 0)">
+    <line class="speed" x1="-20" y1="214" x2="-70" y2="214" stroke="#8fb8d8" stroke-width="3" stroke-linecap="round"/>
+    <line class="speed sp2" x1="-10" y1="234" x2="-80" y2="234" stroke="#8fb8d8" stroke-width="3" stroke-linecap="round"/>
+    <line class="speed sp3" x1="-30" y1="252" x2="-75" y2="252" stroke="#8fb8d8" stroke-width="3" stroke-linecap="round"/>
+
+    <polygon class="beam" points="306,214 560,188 560,268 306,234" fill="url(#beam)"/>
+
+    <g class="car">
+      <path d="M0 246 L0 220 Q2 205 20 202 L70 198 L110 165 Q118 158 130 158 L200 158 Q212 158 222 168 L255 198 L292 204 Q310 208 312 226 L312 246 Q312 254 304 254 L8 254 Q0 254 0 246 Z" fill="url(#body)"/>
+      <path d="M118 198 L134 170 L168 170 L168 198 Z" fill="#9fd3ff" opacity=".85"/>
+      <path d="M178 170 L206 170 Q213 170 218 176 L240 198 L178 198 Z" fill="#9fd3ff" opacity=".85"/>
+      <!-- driver -->
+      <circle cx="200" cy="186" r="11" fill="#f0c8a0"/>
+      <path d="M189 183 Q190 172 200 172 Q211 172 211 182 Q205 177 189 183 Z" fill="#3b2a20"/>
+      <ellipse class="eye" cx="204" cy="187" rx="1.8" ry="2.4" fill="#1b1b1b"/>
+      <ellipse class="eye" cx="209" cy="187" rx="1.6" ry="2.2" fill="#1b1b1b"/>
+      <rect x="2" y="214" width="8" height="12" rx="2" fill="#ff8a80"/>
+      <rect x="302" y="214" width="10" height="12" rx="2" fill="#fff59d"/>
+      <line x1="120" y1="226" x2="290" y2="226" stroke="#8e1616" stroke-width="2"/>
+      <circle cx="70" cy="254" r="30" fill="#0e151d"/>
+      <circle cx="246" cy="254" r="30" fill="#0e151d"/>
+      <g class="wheel">
+        <circle cx="70" cy="254" r="24" fill="#222" stroke="#555" stroke-width="3"/>
+        <circle cx="70" cy="254" r="10" fill="#c9d3dc"/>
+        <path d="M70 232 V276 M48 254 H92" stroke="#c9d3dc" stroke-width="3"/>
+      </g>
+      <g class="wheel">
+        <circle cx="246" cy="254" r="24" fill="#222" stroke="#555" stroke-width="3"/>
+        <circle cx="246" cy="254" r="10" fill="#c9d3dc"/>
+        <path d="M246 232 V276 M224 254 H268" stroke="#c9d3dc" stroke-width="3"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- 16x2 LCD, like the real board -->
+  <g transform="translate(840 160)">
+    <rect width="310" height="92" rx="8" fill="#101820" stroke="#2c3e50" stroke-width="2"/>
+    <rect x="14" y="14" width="282" height="64" rx="3" fill="#2f8fe8"/>
+    <rect class="flash" x="14" y="14" width="282" height="64" rx="3" fill="#e53935"/>
+    <g class="normal">
+      <text class="lcdtext" x="26" y="41">Status: Normal</text>
+      <text class="lcdtext" x="26" y="67">Drive Safe!</text>
+    </g>
+    <g class="alert">
+      <text class="lcdtext" x="26" y="41">ALERT! DROWSY!</text>
+      <text class="lcdtext" x="26" y="67">WAKE UP!</text>
+    </g>
+    <circle cx="296" cy="-10" r="6" fill="#3a1414"/>
+    <circle class="flash" cx="296" cy="-10" r="6" fill="#ff1744"/>
+    <text class="tag" x="0" y="-4">ESP8266 · LCD · LED · Buzzer</text>
+  </g>
+</svg>
