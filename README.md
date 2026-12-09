@@ -14,6 +14,8 @@
 
 ## What it does
 
+SafeDrive is my second year school activity.
+
 A camera watches the driver's eyes. The PC measures how open they are (Eye Aspect Ratio, from MediaPipe face landmarks). If the eyes stay closed for about 2 seconds, the PC sends a request over WiFi to an ESP8266. The ESP8266 turns on an LED and a buzzer and shows `ALERT! DROWSY!` on a 16x2 LCD. When the eyes open again, it goes back to `Status: Normal / Drive Safe!`.
 
 ```mermaid
